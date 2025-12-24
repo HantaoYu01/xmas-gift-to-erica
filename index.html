@@ -1,0 +1,1338 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merry Christmas 🎄</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            overflow: hidden;
+            background: linear-gradient(135deg, #0a0a1a 0%, #1a0a2e 50%, #0d1b2a 100%);
+            font-family: 'Georgia', serif;
+            min-height: 100vh;
+        }
+
+        /* ===== LOGIN PAGE STYLES ===== */
+        #login-page {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            background: linear-gradient(135deg, #0a0a1a 0%, #1a0a2e 50%, #0d1b2a 100%);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        #login-page.fade-out {
+            opacity: 0;
+            transform: scale(1.1);
+            pointer-events: none;
+        }
+
+        .login-container {
+            text-align: center;
+            padding: 40px 50px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 215, 180, 0.15);
+            box-shadow: 0 0 60px rgba(255, 200, 100, 0.1),
+                        0 0 100px rgba(255, 150, 100, 0.05),
+                        inset 0 0 60px rgba(255, 215, 180, 0.02);
+            backdrop-filter: blur(10px);
+            animation: containerGlow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes containerGlow {
+            from { box-shadow: 0 0 60px rgba(255, 200, 100, 0.1), 0 0 100px rgba(255, 150, 100, 0.05), inset 0 0 60px rgba(255, 215, 180, 0.02); }
+            to { box-shadow: 0 0 80px rgba(255, 200, 100, 0.15), 0 0 120px rgba(255, 150, 100, 0.08), inset 0 0 80px rgba(255, 215, 180, 0.03); }
+        }
+
+        .login-title {
+            color: rgba(255, 215, 180, 0.9);
+            font-size: clamp(1.1rem, 3vw, 1.5rem);
+            letter-spacing: 0.15em;
+            margin-bottom: 35px;
+            text-shadow: 0 0 20px rgba(255, 200, 100, 0.5),
+                         0 0 40px rgba(255, 150, 100, 0.3);
+            line-height: 1.6;
+        }
+
+        .login-title .emoji {
+            font-size: 1.2em;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .input-group label {
+            display: block;
+            color: rgba(255, 215, 180, 0.7);
+            font-size: 0.95rem;
+            letter-spacing: 0.1em;
+            margin-bottom: 8px;
+            text-shadow: 0 0 10px rgba(255, 200, 100, 0.3);
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px 18px;
+            font-size: 1rem;
+            font-family: 'Georgia', serif;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 215, 180, 0.25);
+            border-radius: 10px;
+            color: rgba(255, 255, 255, 0.9);
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .input-group input::placeholder {
+            color: rgba(255, 215, 180, 0.3);
+        }
+
+        .input-group input:focus {
+            border-color: rgba(255, 215, 180, 0.5);
+            box-shadow: 0 0 20px rgba(255, 200, 100, 0.2),
+                        inset 0 0 20px rgba(255, 215, 180, 0.05);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .submit-btn {
+            margin-top: 30px;
+            padding: 14px 50px;
+            font-size: 1rem;
+            font-family: 'Georgia', serif;
+            letter-spacing: 0.2em;
+            color: rgba(255, 215, 180, 0.9);
+            background: linear-gradient(135deg, rgba(180, 100, 50, 0.3) 0%, rgba(150, 80, 40, 0.4) 100%);
+            border: 1px solid rgba(255, 215, 180, 0.3);
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-shadow: 0 0 10px rgba(255, 200, 100, 0.5);
+            box-shadow: 0 0 30px rgba(255, 200, 100, 0.1);
+        }
+
+        .submit-btn:hover {
+            background: linear-gradient(135deg, rgba(200, 120, 60, 0.4) 0%, rgba(170, 100, 50, 0.5) 100%);
+            border-color: rgba(255, 215, 180, 0.5);
+            box-shadow: 0 0 40px rgba(255, 200, 100, 0.2),
+                        0 0 60px rgba(255, 150, 100, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        /* ===== SNOWFLAKE STYLES ===== */
+        .snowflakes {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 999;
+            overflow: hidden;
+        }
+
+        .snowflake {
+            position: absolute;
+            top: -20px;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 1rem;
+            text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+            animation: snowfall linear infinite;
+            user-select: none;
+        }
+
+        @keyframes snowfall {
+            0% {
+                transform: translateY(0) rotate(0deg) translateX(0);
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg) translateX(30px);
+                opacity: 0.3;
+            }
+        }
+
+        /* ===== CHRISTMAS TREE PAGE STYLES ===== */
+        #tree-page {
+            display: none;
+        }
+
+        #tree-page.visible {
+            display: block;
+        }
+        
+        #canvas-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .title {
+            position: fixed;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: rgba(255, 215, 180, 0.8);
+            font-size: clamp(1.2rem, 4vw, 2rem);
+            letter-spacing: 0.3em;
+            white-space: nowrap;
+            text-shadow: 0 0 20px rgba(255, 200, 100, 0.5),
+                         0 0 40px rgba(255, 150, 100, 0.3);
+            pointer-events: none;
+            opacity: 0;
+        }
+
+        .title.animate {
+            animation: fadeIn 2s ease-out 1s both;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateX(-50%) translateY(20px); }
+            to { opacity: 1; transform: translateX(-50%) translateY(0); }
+        }
+
+        /* Mobile responsive styles */
+        @media screen and (max-width: 480px) {
+            .login-container {
+                padding: 30px 25px;
+                margin: 0 15px;
+                max-width: calc(100vw - 30px);
+            }
+            
+            .login-title {
+                font-size: 1rem;
+                margin-bottom: 25px;
+            }
+            
+            .input-group input {
+                padding: 10px 14px;
+                font-size: 16px; /* 防止 iOS 自动缩放 */
+            }
+            
+            .submit-btn {
+                padding: 12px 35px;
+                font-size: 0.9rem;
+            }
+            
+            .title {
+                bottom: 25px;
+                font-size: 0.85rem;
+                letter-spacing: 0.1em;
+                padding: 0 10px;
+                white-space: nowrap;
+                text-align: center;
+            }
+        }
+        
+    </style>
+</head>
+<body>
+    <!-- LOGIN PAGE -->
+    <div id="login-page">
+        <div class="snowflakes" id="snowflakes"></div>
+        <div class="login-container">
+            <div class="login-title">
+                <span class="emoji">🎄</span> Enter My Girl's Name <span class="emoji">🎄</span>
+            </div>
+            <form id="login-form">
+                <div class="input-group">
+                    <label for="name">Name:</label>
+                    <input type="text" id="name" name="name" placeholder="First name..." autocomplete="off" required>
+                </div>
+                <div class="input-group">
+                    <label for="surname">Surname:</label>
+                    <input type="text" id="surname" name="surname" placeholder="Last name..." autocomplete="off" required>
+                </div>
+                <button type="button" class="submit-btn" onclick="handleLogin()">Enter</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- CHRISTMAS TREE PAGE -->
+    <div id="tree-page">
+        <div id="canvas-container"></div>
+        <div class="title">✨ Merry Christmas Erica Gillian ✨</div>
+    </div>
+
+    <!-- Login Form Handler -->
+    <script>
+        // Create snowflakes for login page
+        function createSnowflakes() {
+            const snowflakesContainer = document.getElementById('snowflakes');
+            const snowflakeChars = ['❄', '❅', '❆', '✦', '✧', '·', '•'];
+            const snowflakeCount = 50;
+            
+            for (let i = 0; i < snowflakeCount; i++) {
+                const snowflake = document.createElement('div');
+                snowflake.className = 'snowflake';
+                snowflake.textContent = snowflakeChars[Math.floor(Math.random() * snowflakeChars.length)];
+                
+                // Random horizontal position
+                snowflake.style.left = Math.random() * 100 + '%';
+                
+                // Random size
+                const size = 0.5 + Math.random() * 1.2;
+                snowflake.style.fontSize = size + 'rem';
+                
+                // Random opacity
+                snowflake.style.opacity = 0.3 + Math.random() * 0.7;
+                
+                // Random animation duration (slower = bigger flakes)
+                const duration = 5 + Math.random() * 10;
+                snowflake.style.animationDuration = duration + 's';
+                
+                // Random animation delay for staggered effect
+                snowflake.style.animationDelay = Math.random() * 10 + 's';
+                
+                snowflakesContainer.appendChild(snowflake);
+            }
+        }
+        
+        // Initialize snowflakes on page load
+        createSnowflakes();
+        
+        // Login handler function
+        function handleLogin() {
+            const name = document.getElementById('name').value.toLowerCase().replace(/\s+/g, '');
+            const surname = document.getElementById('surname').value.toLowerCase().replace(/\s+/g, '');
+            
+            // Check if the answer is correct (case-insensitive, whitespace-ignored)
+            if (name === 'erica' && surname === 'gillian') {
+                // Correct! Transition to Christmas tree
+                const loginPage = document.getElementById('login-page');
+                const treePage = document.getElementById('tree-page');
+                
+                loginPage.classList.add('fade-out');
+                
+                setTimeout(function() {
+                    loginPage.style.display = 'none';
+                    treePage.classList.add('visible');
+                    document.querySelector('.title').classList.add('animate');
+                    // Initialize the Christmas tree
+                    if (typeof window.initChristmasTree === 'function') {
+                        window.initChristmasTree();
+                    }
+                }, 800);
+            } else {
+                // Wrong answer
+                alert("Umm...是你的英文名!");
+            }
+        }
+        
+        // Also support Enter key in form
+        document.getElementById('login-form').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                handleLogin();
+            }
+        });
+    </script>
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+        }
+    }
+    </script>
+
+    <script type="module">
+        import * as THREE from 'three';
+        import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+        import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+        import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+        import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+
+        // Make initChristmasTree globally accessible
+        window.initChristmasTree = initChristmasTree;
+        
+        function initChristmasTree() {
+        // Scene setup
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
+        
+        // 移动端竖屏时相机要拉远一点才能看到完整的树
+        const isMobile = window.innerWidth < 768;
+        const isPortrait = window.innerHeight > window.innerWidth;
+        if (isMobile && isPortrait) {
+            camera.position.set(0, 2, 16);
+        } else {
+            camera.position.set(0, 3, 12);
+        }
+
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.2;
+        document.getElementById('canvas-container').appendChild(renderer.domElement);
+
+        // Controls
+        const controls = new OrbitControls(camera, renderer.domElement);
+        controls.enableDamping = true;
+        controls.dampingFactor = 0.05;
+        controls.enablePan = false;
+        controls.minDistance = 5;
+        controls.maxDistance = 25;
+        controls.autoRotate = true;
+        controls.autoRotateSpeed = 0.5;
+
+        // Post-processing
+        const composer = new EffectComposer(renderer);
+        composer.addPass(new RenderPass(scene, camera));
+        
+        const bloomPass = new UnrealBloomPass(
+            new THREE.Vector2(window.innerWidth, window.innerHeight),
+            1.5,  // strength
+            0.4,  // radius
+            0.85  // threshold
+        );
+        composer.addPass(bloomPass);
+
+        // Color palette
+        const colors = {
+            gold: new THREE.Color(0xffd700),
+            rose: new THREE.Color(0xff6b9d),
+            mint: new THREE.Color(0x7fffd4),
+            white: new THREE.Color(0xffffff),
+            warmWhite: new THREE.Color(0xfff5e6)
+        };
+
+        // Create particle texture
+        function createParticleTexture() {
+            const canvas = document.createElement('canvas');
+            canvas.width = 64;
+            canvas.height = 64;
+            const ctx = canvas.getContext('2d');
+            
+            const gradient = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+            gradient.addColorStop(0, 'rgba(255, 255, 255, 1)');
+            gradient.addColorStop(0.2, 'rgba(255, 255, 255, 0.8)');
+            gradient.addColorStop(0.5, 'rgba(255, 255, 255, 0.3)');
+            gradient.addColorStop(1, 'rgba(255, 255, 255, 0)');
+            
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, 64, 64);
+            
+            return new THREE.CanvasTexture(canvas);
+        }
+
+        const particleTexture = createParticleTexture();
+
+        // Create Christmas tree with particles
+        function createChristmasTree() {
+            // 移动端减少粒子数量以提升性能
+            const particleCount = isMobile ? 4000 : 8000;
+            const positions = new Float32Array(particleCount * 3);
+            const colors = new Float32Array(particleCount * 3);
+            const sizes = new Float32Array(particleCount);
+            const randoms = new Float32Array(particleCount);
+
+            const treeHeight = 8;
+            const baseRadius = 3;
+            const spirals = 12;
+
+            for (let i = 0; i < particleCount; i++) {
+                // Spiral cone distribution
+                const t = Math.random();
+                const heightRatio = Math.pow(t, 0.7); // More particles at bottom
+                const y = heightRatio * treeHeight - treeHeight / 2;
+                
+                const radiusAtHeight = baseRadius * (1 - heightRatio) * 0.95;
+                const angle = Math.random() * Math.PI * 2 * spirals + heightRatio * spirals * Math.PI;
+                
+                // Add some randomness to create fuller tree
+                const radiusVariation = radiusAtHeight * (0.3 + Math.random() * 0.7);
+                
+                positions[i * 3] = Math.cos(angle) * radiusVariation;
+                positions[i * 3 + 1] = y;
+                positions[i * 3 + 2] = Math.sin(angle) * radiusVariation;
+
+                // Color gradient based on height
+                const color = new THREE.Color();
+                if (Math.random() > 0.7) {
+                    // Special ornament colors
+                    const ornamentColors = [0xffd700, 0xff6b9d, 0x7fffd4, 0xff4444, 0x44aaff];
+                    color.setHex(ornamentColors[Math.floor(Math.random() * ornamentColors.length)]);
+                } else {
+                    // Tree green with warm tint
+                    const hue = 0.28 + Math.random() * 0.08; // Green range
+                    const saturation = 0.5 + Math.random() * 0.3;
+                    const lightness = 0.3 + heightRatio * 0.3 + Math.random() * 0.2;
+                    color.setHSL(hue, saturation, lightness);
+                }
+
+                colors[i * 3] = color.r;
+                colors[i * 3 + 1] = color.g;
+                colors[i * 3 + 2] = color.b;
+
+                sizes[i] = 0.03 + Math.random() * 0.08;
+                randoms[i] = Math.random();
+            }
+
+            const geometry = new THREE.BufferGeometry();
+            geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+            geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+            geometry.setAttribute('size', new THREE.BufferAttribute(sizes, 1));
+            geometry.setAttribute('random', new THREE.BufferAttribute(randoms, 1));
+
+            const material = new THREE.ShaderMaterial({
+                uniforms: {
+                    uTime: { value: 0 },
+                    uTexture: { value: particleTexture },
+                    uPixelRatio: { value: renderer.getPixelRatio() }
+                },
+                vertexShader: `
+                    attribute float size;
+                    attribute float random;
+                    varying vec3 vColor;
+                    varying float vRandom;
+                    uniform float uTime;
+                    uniform float uPixelRatio;
+                    
+                    void main() {
+                        vColor = color;
+                        vRandom = random;
+                        
+                        vec3 pos = position;
+                        // Gentle floating animation
+                        pos.y += sin(uTime * 2.0 + random * 6.28) * 0.02;
+                        pos.x += cos(uTime * 1.5 + random * 6.28) * 0.01;
+                        
+                        vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
+                        gl_PointSize = size * uPixelRatio * 300.0 / -mvPosition.z;
+                        gl_Position = projectionMatrix * mvPosition;
+                    }
+                `,
+                fragmentShader: `
+                    varying vec3 vColor;
+                    varying float vRandom;
+                    uniform sampler2D uTexture;
+                    uniform float uTime;
+                    
+                    void main() {
+                        vec4 texColor = texture2D(uTexture, gl_PointCoord);
+                        
+                        // Twinkling effect
+                        float twinkle = sin(uTime * 3.0 + vRandom * 6.28) * 0.3 + 0.7;
+                        
+                        gl_FragColor = vec4(vColor * twinkle, texColor.a * 0.9);
+                    }
+                `,
+                transparent: true,
+                vertexColors: true,
+                blending: THREE.AdditiveBlending,
+                depthWrite: false
+            });
+
+            return new THREE.Points(geometry, material);
+        }
+
+        // Create star on top
+        function createStar() {
+            const starGroup = new THREE.Group();
+            
+            // Central glow
+            const glowGeometry = new THREE.SphereGeometry(0.3, 32, 32);
+            const glowMaterial = new THREE.MeshBasicMaterial({
+                color: 0xffd700,
+                transparent: true,
+                opacity: 0.9
+            });
+            const glow = new THREE.Mesh(glowGeometry, glowMaterial);
+            starGroup.add(glow);
+
+            // Star particles
+            const starParticles = 200;
+            const positions = new Float32Array(starParticles * 3);
+            const colors = new Float32Array(starParticles * 3);
+            
+            for (let i = 0; i < starParticles; i++) {
+                const theta = Math.random() * Math.PI * 2;
+                const phi = Math.acos(2 * Math.random() - 1);
+                const r = 0.2 + Math.random() * 0.4;
+                
+                positions[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+                positions[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
+                positions[i * 3 + 2] = r * Math.cos(phi);
+                
+                const color = new THREE.Color(0xffd700);
+                colors[i * 3] = color.r;
+                colors[i * 3 + 1] = color.g;
+                colors[i * 3 + 2] = color.b;
+            }
+            
+            const geometry = new THREE.BufferGeometry();
+            geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+            geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+            
+            const material = new THREE.PointsMaterial({
+                size: 0.05,
+                map: particleTexture,
+                transparent: true,
+                vertexColors: true,
+                blending: THREE.AdditiveBlending,
+                depthWrite: false
+            });
+            
+            const particles = new THREE.Points(geometry, material);
+            starGroup.add(particles);
+            
+            starGroup.position.y = 4;
+            return starGroup;
+        }
+
+        // Create background stars
+        function createBackgroundStars() {
+            // 移动端减少星星数量
+            const starCount = isMobile ? 1000 : 2000;
+            const positions = new Float32Array(starCount * 3);
+            const colors = new Float32Array(starCount * 3);
+            const sizes = new Float32Array(starCount);
+
+            for (let i = 0; i < starCount; i++) {
+                // Distribute in a sphere around the scene
+                const theta = Math.random() * Math.PI * 2;
+                const phi = Math.acos(2 * Math.random() - 1);
+                const r = 30 + Math.random() * 50;
+                
+                positions[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+                positions[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
+                positions[i * 3 + 2] = r * Math.cos(phi);
+
+                // Warm white to cool blue colors
+                const color = new THREE.Color();
+                const hue = Math.random() > 0.5 ? 0.6 : 0.1; // Blue or warm
+                color.setHSL(hue, 0.2 + Math.random() * 0.3, 0.6 + Math.random() * 0.4);
+                colors[i * 3] = color.r;
+                colors[i * 3 + 1] = color.g;
+                colors[i * 3 + 2] = color.b;
+
+                sizes[i] = Math.random() * 2;
+            }
+
+            const geometry = new THREE.BufferGeometry();
+            geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+            geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+            geometry.setAttribute('size', new THREE.BufferAttribute(sizes, 1));
+
+            const material = new THREE.ShaderMaterial({
+                uniforms: {
+                    uTime: { value: 0 },
+                    uTexture: { value: particleTexture }
+                },
+                vertexShader: `
+                    attribute float size;
+                    varying vec3 vColor;
+                    varying float vSize;
+                    
+                    void main() {
+                        vColor = color;
+                        vSize = size;
+                        vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
+                        gl_PointSize = size * (200.0 / -mvPosition.z);
+                        gl_Position = projectionMatrix * mvPosition;
+                    }
+                `,
+                fragmentShader: `
+                    varying vec3 vColor;
+                    uniform sampler2D uTexture;
+                    uniform float uTime;
+                    
+                    void main() {
+                        vec4 texColor = texture2D(uTexture, gl_PointCoord);
+                        float twinkle = sin(uTime * 2.0 + gl_FragCoord.x * 0.1) * 0.2 + 0.8;
+                        gl_FragColor = vec4(vColor * twinkle, texColor.a * 0.6);
+                    }
+                `,
+                transparent: true,
+                vertexColors: true,
+                blending: THREE.AdditiveBlending,
+                depthWrite: false
+            });
+
+            return new THREE.Points(geometry, material);
+        }
+
+        // Create wine bottles hanging upside down on the tree
+        function createWineBottles() {
+            const bottleGroup = new THREE.Group();
+            const bottleCount = 24; // Number of bottles on the tree
+            
+            // Bottle positions on the tree (distributed around the cone shape)
+            // Use rejection sampling to maintain minimum distance between bottles
+            const bottlePositions = [];
+            const minDistance = 1.2; // Minimum distance between bottles
+            const maxAttempts = 50; // Max attempts per bottle to find valid position
+            
+            for (let i = 0; i < bottleCount; i++) {
+                let bestPosition = null;
+                let bestMinDist = 0;
+                
+                for (let attempt = 0; attempt < maxAttempts; attempt++) {
+                    const heightRatio = 0.2 + Math.random() * 0.55; // Avoid very top and bottom
+                    const y = heightRatio * 8 - 4; // Tree height range
+                    const maxRadius = 3 * (1 - heightRatio);
+                    const angle = Math.random() * Math.PI * 2; // Fully random angle
+                    // Push bottles OUT from the tree surface
+                    const radius = maxRadius + 0.3 + Math.random() * 0.2;
+                    
+                    const x = Math.cos(angle) * radius;
+                    const z = Math.sin(angle) * radius;
+                    
+                    // Check distance to all existing bottles
+                    let minDistToExisting = Infinity;
+                    for (const existing of bottlePositions) {
+                        const dx = x - existing.x;
+                        const dy = y - existing.y;
+                        const dz = z - existing.z;
+                        const dist = Math.sqrt(dx * dx + dy * dy + dz * dz);
+                        minDistToExisting = Math.min(minDistToExisting, dist);
+                    }
+                    
+                    // If this is the first bottle or distance is acceptable, use it
+                    if (bottlePositions.length === 0 || minDistToExisting >= minDistance) {
+                        bestPosition = { x, y, z, angle, heightRatio };
+                        break;
+                    }
+                    
+                    // Keep track of the best position found (largest minimum distance)
+                    if (minDistToExisting > bestMinDist) {
+                        bestMinDist = minDistToExisting;
+                        bestPosition = { x, y, z, angle, heightRatio };
+                    }
+                }
+                
+                // Use the best position found
+                if (bestPosition) {
+                    bottlePositions.push(bestPosition);
+                }
+            }
+            
+            // Create each bottle as a particle system
+            bottlePositions.forEach((pos, bottleIndex) => {
+                const particlesPerBottle = 600;
+                const positions = new Float32Array(particlesPerBottle * 3);
+                const colors = new Float32Array(particlesPerBottle * 3);
+                const sizes = new Float32Array(particlesPerBottle);
+                const randoms = new Float32Array(particlesPerBottle);
+                
+                // Brown bottle colors - various shades of brown
+                const bottleColors = [
+                    new THREE.Color(0x8B4513), // Saddle brown
+                    new THREE.Color(0xA0522D), // Sienna
+                    new THREE.Color(0xD2691E), // Chocolate
+                    new THREE.Color(0xCD853F), // Peru
+                    new THREE.Color(0x964B00), // Brown
+                ];
+                const bottleColor = bottleColors[bottleIndex % bottleColors.length];
+                
+                let particleIndex = 0;
+                
+                // Bottle body (cylinder) - upside down so wider part is on top
+                const bodyHeight = 1.2;
+                const bodyRadius = 0.25;
+                for (let i = 0; i < particlesPerBottle * 0.5; i++) {
+                    const theta = Math.random() * Math.PI * 2;
+                    const h = Math.random() * bodyHeight;
+                    const r = bodyRadius * (0.85 + Math.random() * 0.15);
+                    
+                    // Local position (bottle coordinate system, upside down)
+                    const localX = Math.cos(theta) * r;
+                    const localY = -h; // Negative because upside down
+                    const localZ = Math.sin(theta) * r;
+                    
+                    positions[particleIndex * 3] = localX;
+                    positions[particleIndex * 3 + 1] = localY;
+                    positions[particleIndex * 3 + 2] = localZ;
+                    
+                    // Color with slight variation - brighter
+                    const colorVariation = 1.0 + Math.random() * 0.5;
+                    colors[particleIndex * 3] = Math.min(1, bottleColor.r * colorVariation);
+                    colors[particleIndex * 3 + 1] = Math.min(1, bottleColor.g * colorVariation);
+                    colors[particleIndex * 3 + 2] = Math.min(1, bottleColor.b * colorVariation);
+                    
+                    sizes[particleIndex] = 0.04 + Math.random() * 0.06;
+                    randoms[particleIndex] = Math.random();
+                    particleIndex++;
+                }
+                
+                // Bottle neck (narrower cylinder)
+                const neckHeight = 0.5;
+                const neckRadius = 0.1;
+                for (let i = 0; i < particlesPerBottle * 0.3; i++) {
+                    const theta = Math.random() * Math.PI * 2;
+                    const h = Math.random() * neckHeight;
+                    const r = neckRadius * (0.85 + Math.random() * 0.15);
+                    
+                    const localX = Math.cos(theta) * r;
+                    const localY = -(bodyHeight + h); // Below the body
+                    const localZ = Math.sin(theta) * r;
+                    
+                    positions[particleIndex * 3] = localX;
+                    positions[particleIndex * 3 + 1] = localY;
+                    positions[particleIndex * 3 + 2] = localZ;
+                    
+                    const colorVariation = 0.9 + Math.random() * 0.4;
+                    colors[particleIndex * 3] = Math.min(1, bottleColor.r * colorVariation);
+                    colors[particleIndex * 3 + 1] = Math.min(1, bottleColor.g * colorVariation);
+                    colors[particleIndex * 3 + 2] = Math.min(1, bottleColor.b * colorVariation);
+                    
+                    sizes[particleIndex] = 0.03 + Math.random() * 0.04;
+                    randoms[particleIndex] = Math.random();
+                    particleIndex++;
+                }
+                
+                // Bottle shoulder (transition from body to neck)
+                for (let i = 0; i < particlesPerBottle * 0.15; i++) {
+                    const theta = Math.random() * Math.PI * 2;
+                    const t = Math.random();
+                    const r = neckRadius + (bodyRadius - neckRadius) * (1 - t);
+                    const h = t * 0.15;
+                    
+                    const localX = Math.cos(theta) * r;
+                    const localY = -(bodyHeight - 0.08 + h);
+                    const localZ = Math.sin(theta) * r;
+                    
+                    positions[particleIndex * 3] = localX;
+                    positions[particleIndex * 3 + 1] = localY;
+                    positions[particleIndex * 3 + 2] = localZ;
+                    
+                    const colorVariation = 1.1 + Math.random() * 0.3;
+                    colors[particleIndex * 3] = Math.min(1, bottleColor.r * colorVariation);
+                    colors[particleIndex * 3 + 1] = Math.min(1, bottleColor.g * colorVariation);
+                    colors[particleIndex * 3 + 2] = Math.min(1, bottleColor.b * colorVariation);
+                    
+                    sizes[particleIndex] = 0.035 + Math.random() * 0.05;
+                    randoms[particleIndex] = Math.random();
+                    particleIndex++;
+                }
+                
+                // Fill remaining with sparkle highlights
+                while (particleIndex < particlesPerBottle) {
+                    const theta = Math.random() * Math.PI * 2;
+                    const h = Math.random() * (bodyHeight + neckHeight);
+                    const maxR = h < bodyHeight ? bodyRadius : neckRadius;
+                    const r = maxR * Math.random();
+                    
+                    positions[particleIndex * 3] = Math.cos(theta) * r;
+                    positions[particleIndex * 3 + 1] = -h;
+                    positions[particleIndex * 3 + 2] = Math.sin(theta) * r;
+                    
+                    // Highlight color (golden sparkle on brown bottles)
+                    colors[particleIndex * 3] = 1.0;
+                    colors[particleIndex * 3 + 1] = 0.85;
+                    colors[particleIndex * 3 + 2] = 0.5;
+                    
+                    sizes[particleIndex] = 0.025 + Math.random() * 0.04;
+                    randoms[particleIndex] = Math.random();
+                    particleIndex++;
+                }
+                
+                const geometry = new THREE.BufferGeometry();
+                geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+                geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+                geometry.setAttribute('size', new THREE.BufferAttribute(sizes, 1));
+                geometry.setAttribute('random', new THREE.BufferAttribute(randoms, 1));
+                
+                const material = new THREE.ShaderMaterial({
+                    uniforms: {
+                        uTime: { value: 0 },
+                        uTexture: { value: particleTexture },
+                        uPixelRatio: { value: renderer.getPixelRatio() }
+                    },
+                    vertexShader: `
+                        attribute float size;
+                        attribute float random;
+                        varying vec3 vColor;
+                        varying float vRandom;
+                        uniform float uTime;
+                        uniform float uPixelRatio;
+                        
+                        void main() {
+                            vColor = color;
+                            vRandom = random;
+                            
+                            vec3 pos = position;
+                            // Gentle floating animation
+                            pos.y += sin(uTime * 1.5 + random * 6.28) * 0.005;
+                            pos.x += cos(uTime * 1.2 + random * 6.28) * 0.003;
+                            
+                            vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
+                            gl_PointSize = size * uPixelRatio * 300.0 / -mvPosition.z;
+                            gl_Position = projectionMatrix * mvPosition;
+                        }
+                    `,
+                    fragmentShader: `
+                        varying vec3 vColor;
+                        varying float vRandom;
+                        uniform sampler2D uTexture;
+                        uniform float uTime;
+                        
+                        void main() {
+                            vec4 texColor = texture2D(uTexture, gl_PointCoord);
+                            
+                            // Subtle twinkling effect
+                            float twinkle = sin(uTime * 2.0 + vRandom * 6.28) * 0.15 + 0.85;
+                            
+                            gl_FragColor = vec4(vColor * twinkle, texColor.a * 0.85);
+                        }
+                    `,
+                    transparent: true,
+                    vertexColors: true,
+                    blending: THREE.AdditiveBlending,
+                    depthWrite: false
+                });
+                
+                const bottle = new THREE.Points(geometry, material);
+                bottle.position.set(pos.x, pos.y, pos.z);
+                
+                // Tilt the bottle outward-upward from the tree center
+                // The bottle is upside down: base at origin, neck extends to -Y
+                // 
+                // We use quaternion to properly orient the bottle:
+                // - The bottle's local -Y axis (pointing to neck) should point mostly down
+                //   but slightly toward tree center
+                // - This makes the bottle base (top of upside-down bottle) tilt outward
+                //
+                // Tilt varies by height: higher bottles tilt more outward
+                const baseTilt = 0.15; // Base outward tilt amount
+                const extraTilt = pos.heightRatio * 0.15; // Extra tilt for higher positions
+                const tiltAmount = baseTilt + extraTilt;
+                
+                // Direction from tree center to bottle (outward direction in XZ plane)
+                const outwardX = Math.cos(pos.angle);
+                const outwardZ = Math.sin(pos.angle);
+                
+                // The bottle neck should point: mostly down, slightly toward tree center
+                // This makes the base (top) lean outward
+                const neckDirection = new THREE.Vector3(
+                    -outwardX * tiltAmount,  // Slightly toward center
+                    -Math.sqrt(1 - tiltAmount * tiltAmount),  // Mostly down
+                    -outwardZ * tiltAmount   // Slightly toward center
+                ).normalize();
+                
+                // Calculate quaternion to rotate bottle's -Y axis to neckDirection
+                const defaultNeckDir = new THREE.Vector3(0, -1, 0);
+                const quaternion = new THREE.Quaternion();
+                quaternion.setFromUnitVectors(defaultNeckDir, neckDirection);
+                bottle.quaternion.copy(quaternion);
+                
+                bottleGroup.add(bottle);
+            });
+            
+            return bottleGroup;
+        }
+
+        // Create "No Drinking" prohibition sign (particle-based)
+        function createNoAlcoholSign() {
+            const signGroup = new THREE.Group();
+            const particleCount = 1500;
+            const positions = new Float32Array(particleCount * 3);
+            const colors = new Float32Array(particleCount * 3);
+            const sizes = new Float32Array(particleCount);
+            const randoms = new Float32Array(particleCount);
+            
+            const signRadius = 1.2;
+            const redColor = new THREE.Color(0xff2222);
+            const whiteColor = new THREE.Color(0xffffff);
+            
+            let idx = 0;
+            
+            // Red circle outline (thick)
+            const circleParticles = 600;
+            for (let i = 0; i < circleParticles; i++) {
+                const angle = (i / circleParticles) * Math.PI * 2;
+                const radiusVariation = signRadius + (Math.random() - 0.5) * 0.15;
+                
+                positions[idx * 3] = Math.cos(angle) * radiusVariation;
+                positions[idx * 3 + 1] = Math.sin(angle) * radiusVariation;
+                positions[idx * 3 + 2] = (Math.random() - 0.5) * 0.05;
+                
+                colors[idx * 3] = redColor.r;
+                colors[idx * 3 + 1] = redColor.g;
+                colors[idx * 3 + 2] = redColor.b;
+                
+                sizes[idx] = 0.06 + Math.random() * 0.04;
+                randoms[idx] = Math.random();
+                idx++;
+            }
+            
+            // Red diagonal line (from top-left to bottom-right)
+            const lineParticles = 300;
+            for (let i = 0; i < lineParticles; i++) {
+                const t = (i / lineParticles) * 2 - 1; // -1 to 1
+                const lineLength = signRadius * 0.85;
+                
+                positions[idx * 3] = t * lineLength * 0.707; // cos(45°)
+                positions[idx * 3 + 1] = -t * lineLength * 0.707; // -sin(45°) for top-left to bottom-right
+                positions[idx * 3 + 2] = 0.02 + (Math.random() - 0.5) * 0.03;
+                
+                // Add thickness variation
+                positions[idx * 3] += (Math.random() - 0.5) * 0.12;
+                positions[idx * 3 + 1] += (Math.random() - 0.5) * 0.12;
+                
+                colors[idx * 3] = redColor.r;
+                colors[idx * 3 + 1] = redColor.g;
+                colors[idx * 3 + 2] = redColor.b;
+                
+                sizes[idx] = 0.05 + Math.random() * 0.04;
+                randoms[idx] = Math.random();
+                idx++;
+            }
+            
+            // Beer bottle shape (white/light colored)
+            // Bottle body (cylinder)
+            const bodyParticles = 300;
+            const bodyRadius = 0.22;
+            const bodyHeight = 0.7;
+            for (let i = 0; i < bodyParticles; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const r = bodyRadius * (0.85 + Math.random() * 0.15);
+                const h = Math.random() * bodyHeight;
+                
+                positions[idx * 3] = Math.cos(angle) * r;
+                positions[idx * 3 + 1] = -0.5 + h; // Bottom of bottle at -0.5
+                positions[idx * 3 + 2] = -0.02 + (Math.random() - 0.5) * 0.03;
+                
+                colors[idx * 3] = whiteColor.r * 0.9;
+                colors[idx * 3 + 1] = whiteColor.g * 0.9;
+                colors[idx * 3 + 2] = whiteColor.b * 0.9;
+                
+                sizes[idx] = 0.04 + Math.random() * 0.03;
+                randoms[idx] = Math.random();
+                idx++;
+            }
+            
+            // Bottle shoulder (transition from body to neck)
+            const shoulderParticles = 100;
+            for (let i = 0; i < shoulderParticles; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const t = Math.random();
+                const neckRadius = 0.08;
+                const r = neckRadius + (bodyRadius - neckRadius) * (1 - t);
+                
+                positions[idx * 3] = Math.cos(angle) * r;
+                positions[idx * 3 + 1] = 0.2 + t * 0.15; // Shoulder region
+                positions[idx * 3 + 2] = -0.02 + (Math.random() - 0.5) * 0.03;
+                
+                colors[idx * 3] = whiteColor.r * 0.85;
+                colors[idx * 3 + 1] = whiteColor.g * 0.85;
+                colors[idx * 3 + 2] = whiteColor.b * 0.85;
+                
+                sizes[idx] = 0.035 + Math.random() * 0.025;
+                randoms[idx] = Math.random();
+                idx++;
+            }
+            
+            // Bottle neck
+            const neckParticles = 100;
+            const neckRadius = 0.08;
+            for (let i = 0; i < neckParticles; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const r = neckRadius * (0.85 + Math.random() * 0.15);
+                const h = Math.random() * 0.25;
+                
+                positions[idx * 3] = Math.cos(angle) * r;
+                positions[idx * 3 + 1] = 0.35 + h; // Neck starts above shoulder
+                positions[idx * 3 + 2] = -0.02 + (Math.random() - 0.5) * 0.03;
+                
+                colors[idx * 3] = whiteColor.r * 0.85;
+                colors[idx * 3 + 1] = whiteColor.g * 0.85;
+                colors[idx * 3 + 2] = whiteColor.b * 0.85;
+                
+                sizes[idx] = 0.035 + Math.random() * 0.025;
+                randoms[idx] = Math.random();
+                idx++;
+            }
+            
+            // Bottle cap
+            const capParticles = 50;
+            for (let i = 0; i < capParticles; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const r = 0.1 * Math.random();
+                
+                positions[idx * 3] = Math.cos(angle) * r;
+                positions[idx * 3 + 1] = 0.6 + Math.random() * 0.05; // Cap at top
+                positions[idx * 3 + 2] = -0.02 + (Math.random() - 0.5) * 0.03;
+                
+                colors[idx * 3] = whiteColor.r;
+                colors[idx * 3 + 1] = whiteColor.g;
+                colors[idx * 3 + 2] = whiteColor.b;
+                
+                sizes[idx] = 0.04 + Math.random() * 0.03;
+                randoms[idx] = Math.random();
+                idx++;
+            }
+            
+            // Fill remaining with subtle red glow particles
+            while (idx < particleCount) {
+                const angle = Math.random() * Math.PI * 2;
+                const r = signRadius * (0.3 + Math.random() * 0.6);
+                
+                positions[idx * 3] = Math.cos(angle) * r;
+                positions[idx * 3 + 1] = Math.sin(angle) * r;
+                positions[idx * 3 + 2] = (Math.random() - 0.5) * 0.08;
+                
+                colors[idx * 3] = redColor.r * 0.3;
+                colors[idx * 3 + 1] = redColor.g * 0.1;
+                colors[idx * 3 + 2] = redColor.b * 0.1;
+                
+                sizes[idx] = 0.03 + Math.random() * 0.02;
+                randoms[idx] = Math.random();
+                idx++;
+            }
+            
+            const geometry = new THREE.BufferGeometry();
+            geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+            geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+            geometry.setAttribute('size', new THREE.BufferAttribute(sizes, 1));
+            geometry.setAttribute('random', new THREE.BufferAttribute(randoms, 1));
+            
+            const material = new THREE.ShaderMaterial({
+                uniforms: {
+                    uTime: { value: 0 },
+                    uTexture: { value: particleTexture },
+                    uPixelRatio: { value: renderer.getPixelRatio() }
+                },
+                vertexShader: `
+                    attribute float size;
+                    attribute float random;
+                    varying vec3 vColor;
+                    varying float vRandom;
+                    uniform float uTime;
+                    uniform float uPixelRatio;
+                    
+                    void main() {
+                        vColor = color;
+                        vRandom = random;
+                        
+                        vec3 pos = position;
+                        // Gentle pulsing animation
+                        float pulse = sin(uTime * 2.0 + random * 6.28) * 0.02;
+                        pos.x *= 1.0 + pulse;
+                        pos.y *= 1.0 + pulse;
+                        
+                        vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
+                        gl_PointSize = size * uPixelRatio * 300.0 / -mvPosition.z;
+                        gl_Position = projectionMatrix * mvPosition;
+                    }
+                `,
+                fragmentShader: `
+                    varying vec3 vColor;
+                    varying float vRandom;
+                    uniform sampler2D uTexture;
+                    uniform float uTime;
+                    
+                    void main() {
+                        vec4 texColor = texture2D(uTexture, gl_PointCoord);
+                        
+                        // Subtle twinkling
+                        float twinkle = sin(uTime * 3.0 + vRandom * 6.28) * 0.2 + 0.8;
+                        
+                        gl_FragColor = vec4(vColor * twinkle, texColor.a * 0.9);
+                    }
+                `,
+                transparent: true,
+                vertexColors: true,
+                blending: THREE.AdditiveBlending,
+                depthWrite: false
+            });
+            
+            const sign = new THREE.Points(geometry, material);
+            signGroup.add(sign);
+            
+            // Position in upper right area of scene
+            signGroup.position.set(5, 5, -2);
+            
+            return signGroup;
+        }
+
+        // Create floating snow/sparkles
+        function createSparkles() {
+            const sparkleCount = 500;
+            const positions = new Float32Array(sparkleCount * 3);
+            const velocities = new Float32Array(sparkleCount * 3);
+            const colors = new Float32Array(sparkleCount * 3);
+
+            for (let i = 0; i < sparkleCount; i++) {
+                positions[i * 3] = (Math.random() - 0.5) * 20;
+                positions[i * 3 + 1] = Math.random() * 15 - 5;
+                positions[i * 3 + 2] = (Math.random() - 0.5) * 20;
+
+                velocities[i * 3] = (Math.random() - 0.5) * 0.01;
+                velocities[i * 3 + 1] = -0.01 - Math.random() * 0.02;
+                velocities[i * 3 + 2] = (Math.random() - 0.5) * 0.01;
+
+                const color = new THREE.Color();
+                color.setHSL(0.1, 0.1, 0.9 + Math.random() * 0.1);
+                colors[i * 3] = color.r;
+                colors[i * 3 + 1] = color.g;
+                colors[i * 3 + 2] = color.b;
+            }
+
+            const geometry = new THREE.BufferGeometry();
+            geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+            geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+            geometry.userData.velocities = velocities;
+
+            const material = new THREE.PointsMaterial({
+                size: 0.08,
+                map: particleTexture,
+                transparent: true,
+                vertexColors: true,
+                blending: THREE.AdditiveBlending,
+                depthWrite: false,
+                opacity: 0.6
+            });
+
+            return new THREE.Points(geometry, material);
+        }
+
+        // Add objects to scene
+        const tree = createChristmasTree();
+        scene.add(tree);
+
+        const star = createStar();
+        scene.add(star);
+
+        const backgroundStars = createBackgroundStars();
+        scene.add(backgroundStars);
+
+        const sparkles = createSparkles();
+        scene.add(sparkles);
+
+        const wineBottles = createWineBottles();
+        scene.add(wineBottles);
+
+        const noAlcoholSign = createNoAlcoholSign();
+        scene.add(noAlcoholSign);
+
+        // Animation
+        const clock = new THREE.Clock();
+
+        function animate() {
+            requestAnimationFrame(animate);
+            
+            const elapsedTime = clock.getElapsedTime();
+            
+            // Update tree particles
+            tree.material.uniforms.uTime.value = elapsedTime;
+            
+            // Update background stars
+            backgroundStars.material.uniforms.uTime.value = elapsedTime;
+            
+            // Update wine bottles
+            wineBottles.children.forEach(bottle => {
+                bottle.material.uniforms.uTime.value = elapsedTime;
+            });
+            
+            // Update no alcohol sign
+            noAlcoholSign.children[0].material.uniforms.uTime.value = elapsedTime;
+            
+            // Animate star
+            star.rotation.y = elapsedTime * 0.5;
+            star.children[0].material.opacity = 0.7 + Math.sin(elapsedTime * 3) * 0.3;
+            
+            // Animate sparkles (falling snow effect)
+            const sparklePositions = sparkles.geometry.attributes.position.array;
+            const velocities = sparkles.geometry.userData.velocities;
+            
+            for (let i = 0; i < sparklePositions.length / 3; i++) {
+                sparklePositions[i * 3] += velocities[i * 3];
+                sparklePositions[i * 3 + 1] += velocities[i * 3 + 1];
+                sparklePositions[i * 3 + 2] += velocities[i * 3 + 2];
+                
+                // Reset if below ground
+                if (sparklePositions[i * 3 + 1] < -5) {
+                    sparklePositions[i * 3] = (Math.random() - 0.5) * 20;
+                    sparklePositions[i * 3 + 1] = 10;
+                    sparklePositions[i * 3 + 2] = (Math.random() - 0.5) * 20;
+                }
+            }
+            sparkles.geometry.attributes.position.needsUpdate = true;
+            
+            controls.update();
+            composer.render();
+        }
+
+        animate();
+
+        // Handle resize
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            composer.setSize(window.innerWidth, window.innerHeight);
+            tree.material.uniforms.uPixelRatio.value = renderer.getPixelRatio();
+            
+            // 根据屏幕调整相机位置
+            const resizeIsMobile = window.innerWidth < 768;
+            const resizeIsPortrait = window.innerHeight > window.innerWidth;
+            if (resizeIsMobile && resizeIsPortrait) {
+                camera.position.z = 16;
+                camera.position.y = 2;
+            } else {
+                camera.position.z = 12;
+                camera.position.y = 3;
+            }
+        });
+
+        // Initial camera animation
+        const initialY = camera.position.y;
+        const initialZ = camera.position.z;
+        
+        function introAnimation() {
+            const duration = 2000;
+            const startTime = Date.now();
+            
+            camera.position.y = initialY + 5;
+            camera.position.z = initialZ + 10;
+            
+            function animateIntro() {
+                const elapsed = Date.now() - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                const eased = 1 - Math.pow(1 - progress, 3);
+                
+                camera.position.y = initialY + 5 * (1 - eased);
+                camera.position.z = initialZ + 10 * (1 - eased);
+                
+                if (progress < 1) {
+                    requestAnimationFrame(animateIntro);
+                }
+            }
+            
+            animateIntro();
+        }
+        
+        introAnimation();
+        } // End of initChristmasTree function
+    </script>
+</body>
+</html>
+
